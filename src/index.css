@@ -66,3 +66,94 @@ button:focus-visible {
     background-color: #f9f9f9;
   }
 }
+
+/* Card wrapper with better spacing + shadow */
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid rgba(17, 24, 39, 0.06);
+  box-shadow:
+    0 20px 40px rgba(0,0,0,.18),
+    0 2px 10px rgba(0,0,0,.06);
+  padding: 22px;
+}
+
+/* Title/sub separated from form */
+.login-header {
+  text-align: center;
+  margin-bottom: 6px;
+}
+.login-title {
+  margin: 6px 0 4px;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #1f2937;
+}
+.login-sub {
+  margin: 0 0 12px;
+  color: #6b7280;
+}
+
+/* Form spacing */
+.login-form { margin-top: 8px; }
+.input-group { margin-bottom: 12px; }
+
+/* Accessible labels (visually subtle, not hidden) */
+.input-label {
+  display: block;
+  font-size: .82rem;
+  font-weight: 600;
+  color: #374151;
+  margin: 0 0 6px;
+}
+
+/* Inputs: cleaner focus, slightly larger radius */
+.login-input {
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  background: #fff;
+}
+.login-input:hover { border-color: #d1d5db; }
+.login-input:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 4px rgba(99,102,241,.18);
+}
+
+/* Button: fuller gradient and softer press */
+.login-button {
+  border-radius: 10px;
+  background: linear-gradient(90deg, #6366f1, #4f46e5, #0ea5e9);
+  background-size: 200% 100%;
+  box-shadow: 0 10px 24px rgba(79,70,229,.35);
+}
+.login-button:hover { background-position: 100% 0; }
+
+/* Footer */
+.login-footer {
+  margin-top: 14px;
+  text-align: center;
+  color: #6b7280;
+  font-size: .95rem;
+}
+
+/* Optional dark mode (automatic) */
+@media (prefers-color-scheme: dark) {
+  .login-card {
+    background: rgba(17, 24, 39, 0.75);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    color: #e5e7eb;
+  }
+  .login-title { color: #f3f4f6; }
+  .login-sub { color: #9ca3af; }
+  .input-label { color: #e5e7eb; }
+  .login-input {
+    background: rgba(255,255,255,.08);
+    color: #f3f4f6;
+    border-color: rgba(148,163,184,.25);
+  }
+  .login-input::placeholder { color: #94a3b8; }
+  .login-footer { color: #9ca3af; }
+}

@@ -1,0 +1,178 @@
+/* ===========================
+   Tracking Page Styles
+   File: src/styles/tracking.css
+   =========================== */
+
+/* ---- Theme tokens ---- */
+:root {
+  --bg: #0e1621;
+  --panel: #121c2a;
+  --panel-elev: #182436;
+  --text: #e6eef7;
+  --muted: #9fb3c8;
+  --brand: #4a90e2;
+  --brand-strong: #2e77cf;
+  --ok: #34d399;
+  --border: #24364d;
+  --shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f6f9fc;
+    --panel: #ffffff;
+    --panel-elev: #ffffff;
+    --text: #0f172a;
+    --muted: #53637a;
+    --brand: #2563eb;
+    --brand-strong: #1d4ed8;
+    --ok: #16a34a;
+    --border: #e5e7eb;
+    --shadow: 0 6px 22px rgba(15, 23, 42, 0.08);
+  }
+}
+
+/* ---- Page scaffold ---- */
+.settings-page {
+  padding: 20px;
+  color: var(--text);
+  background: var(--bg);
+  min-height: 100dvh;
+  box-sizing: border-box;
+}
+
+.settings-head {
+  display: grid;
+  grid-template-columns: 120px 1fr 120px;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.settings-head h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  letter-spacing: 0.2px;
+  font-weight: 700;
+}
+
+/* ---- Buttons ---- */
+.link-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, var(--panel-elev), var(--panel));
+  color: var(--text);
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 120ms ease, box-shadow 120ms ease, border-color 120ms ease,
+    background 120ms ease;
+  box-shadow: var(--shadow);
+}
+
+.link-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--brand);
+}
+
+.link-btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* ---- Card / section ---- */
+.settings-section {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+
+.settings-section h3 {
+  margin: 0 0 8px 0;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.settings-section ul li {
+  margin: 6px 0;
+}
+
+.settings-section b {
+  color: var(--text);
+}
+
+/* ---- Map wrapper tweaks ---- */
+.leaflet-container {
+  outline: none;
+  border-radius: 8px;
+}
+
+.leaflet-control-attribution {
+  font-size: 11px !important;
+  color: var(--muted) !important;
+}
+
+/* Make default blue route color play nice in dark & light */
+.leaflet-interactive {
+  filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.25));
+}
+
+/* ---- Status colors ---- */
+.settings-section .delivered,
+.settings-section h2 {
+  color: var(--ok);
+}
+
+/* ---- Utilities ---- */
+.muted {
+  color: var(--muted);
+}
+
+/* ---- Responsive layout ---- */
+@media (max-width: 1050px) {
+  .settings-head {
+    grid-template-columns: 1fr auto;
+  }
+}
+
+@media (max-width: 900px) {
+  /* The grid in the component uses inline styles; this makes the right column stack */
+  .settings-page > div[style*="grid-template-columns"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  .settings-section {
+    margin-top: 8px;
+  }
+}
+
+/* ---- Nice focus outlines for keyboard nav ---- */
+:where(button, a, .leaflet-control a) {
+  outline: none;
+}
+
+:where(button, a, .leaflet-control a):focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--brand) 35%, white);
+  border-color: var(--brand);
+}
+
+/* ---- Smooth typography ---- */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---- Optional: subtle animated progress bar under header ---- */
+.settings-head::after {
+  content: "";
+  grid-column: 1 / -1;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--brand), transparent);
+  opacity: 0.18;
+}

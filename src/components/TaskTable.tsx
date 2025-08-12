@@ -2,9 +2,9 @@ import type { Task } from "../hooks/useTasks";
 
 type Props = {
   tasks: Task[];
-  onInlineUpdate: (id: string, patch: Partial<Task>) => void;
-  onDelete: (id: string) => void;
-  onEditClick: (t: Task) => void;
+  onInlineUpdate: (id: string, patch: Partial<Task>) => void | Promise<void>;
+  onDelete?: (id: string) => void;           // optional
+  onEditClick?: (t: Task) => void;           // optional
 };
 
 export default function TaskTable({ tasks, onInlineUpdate, onDelete, onEditClick }: Props) {
@@ -26,37 +26,62 @@ export default function TaskTable({ tasks, onInlineUpdate, onDelete, onEditClick
           <tr key={t.id}>
             <td style={td}>
               <button
-                onClick={() => onEditClick(t)}
-                style={{ padding: 0, background: "none", border: "none", color: "#7db4ff", cursor: "pointer" }}
+                onClick={() => onEditClick?.(t)}
+                style={{
+                  padding: 0,
+                  background: "none",
+                  border: "none",
+                  color: "#7db4ff",
+                  cursor: onEditClick ? "pointer" : "default",
+                  textDecoration: onEditClick ? "underline" : "none",
+                }}
+                disabled={!onEditClick}
+                title={onEditClick ? "Edit task" : "View only"}
               >
                 {t.title}
               </button>
             </td>
+
             <td style={td}>
-              <select value={t.status} onChange={(e) => onInlineUpdate(t.id!, { status: e.target.value as any })}>
+              <select
+                value={t.status}
+                onChange={(e) => onInlineUpdate(t.id!, { status: e.target.value as Task["status"] })}
+              >
                 <option value="todo">todo</option>
                 <option value="in_progress">in_progress</option>
                 <option value="blocked">blocked</option>
                 <option value="done">done</option>
               </select>
             </td>
+
             <td style={td}>
-              <select value={t.priority} onChange={(e) => onInlineUpdate(t.id!, { priority: e.target.value as any })}>
+              <select
+                value={t.priority}
+                onChange={(e) => onInlineUpdate(t.id!, { priority: e.target.value as Task["priority"] })}
+              >
                 <option value="low">low</option>
                 <option value="medium">medium</option>
                 <option value="high">high</option>
               </select>
             </td>
+
             <td style={td}>{t.assigneeName ?? "-"}</td>
             <td style={td}>{t.timeslot ?? "-"}</td>
             <td style={td}>{t.etaMinutes ?? "-"}</td>
+
             <td style={td}>
-              <button onClick={() => onDelete(t.id!)} style={{ color: "#ff8b8b" }}>
+              <button
+                onClick={() => onDelete?.(t.id!)}
+                style={{ color: onDelete ? "#ff8b8b" : "#777", cursor: onDelete ? "pointer" : "not-allowed" }}
+                disabled={!onDelete}
+                title={onDelete ? "Delete" : "No permission"}
+              >
                 Delete
               </button>
             </td>
           </tr>
         ))}
+
         {!tasks.length && (
           <tr>
             <td style={td} colSpan={7}>

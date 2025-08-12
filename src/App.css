@@ -1,42 +1,232 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
+/* Login Page */
+/* Login Page */
+.login-container {
+  height: 100vh;
+  width: 100vw; /* Make it full width */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #6e8efb, #a777e3); /* Full screen gradient */
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.login-form {
+  background: white;
+  padding: 2rem 2.5rem;
+  border-radius: 12px;
+  box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  width: 320px;
   text-align: center;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+.login-form h2 {
+  margin-bottom: 0.3rem;
+  color: #333;
 }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.login-form p {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 1.5rem;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
+.login-input {
+  padding: 0.8rem;
+  margin-bottom: 1rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+  transition: 0.3s;
 }
 
-.card {
-  padding: 2em;
+.login-input:focus {
+  border-color: #6e8efb;
+  box-shadow: 0 0 0 3px rgba(110, 142, 251, 0.2);
 }
 
-.read-the-docs {
-  color: #888;
+.login-button {
+  padding: 0.8rem;
+  border: none;
+  border-radius: 8px;
+  background-color: #6e8efb;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
 }
+
+.login-button:hover {
+  background-color: #5a76e8;
+}
+
+
+/* Dashboard */
+.dashboard-container {
+  padding: 20px;
+  font-family: "Segoe UI", sans-serif;
+  background: #f8f9fa;
+  min-height: 100vh;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dashboard-header h2 {
+  margin: 0;
+}
+
+.dashboard-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-primary {
+  background: #6e8efb;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: #5a76e8;
+}
+
+.btn-secondary {
+  background: #17a2b8;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  background: #138496;
+}
+
+.btn-danger {
+  background: #dc3545;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-danger:hover {
+  background: #b52a37;
+}
+
+/* Filters */
+.filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: white;
+  padding: 10px;
+  border-radius: 8px;
+  margin: 15px 0;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+}
+
+.filters input,
+.filters select {
+  padding: 6px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+/* Centered spinner while app boots */
+.center-screen {
+  height: 100vh;
+  width: 100vw;
+  display: grid;
+  place-items: center;
+  background: #f8f9fa;
+}
+.spinner {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 3px solid #d0d6ff;
+  border-top-color: #6e8efb;
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Login Page (from your current styles) */
+.login-container {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #6e8efb, #a777e3);
+  font-family: 'Segoe UI', sans-serif;
+}
+.login-form {
+  background: white;
+  padding: 2rem 2.5rem;
+  border-radius: 12px;
+  box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  width: 320px;
+  text-align: center;
+}
+.login-form h2 { margin-bottom: 0.3rem; color: #333; }
+.login-form p { font-size: 0.9rem; color: #666; margin-bottom: 1.5rem; }
+
+.login-input {
+  padding: 0.8rem;
+  margin-bottom: 1rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+  transition: 0.3s;
+}
+.login-input:focus {
+  border-color: #6e8efb;
+  box-shadow: 0 0 0 3px rgba(110, 142, 251, 0.2);
+}
+.login-button {
+  padding: 0.8rem;
+  border: none;
+  border-radius: 8px;
+  background-color: #6e8efb;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.login-button:hover { background-color: #5a76e8; }
+
+.auth-toggle { margin-top: 12px; font-size: 0.9rem; color: #666; }
+.link-btn { border: none; background: none; color: #6e8efb; cursor: pointer; padding: 0; margin-left: 4px; }
+.link-btn:hover { text-decoration: underline; }
+.auth-error {
+  background: #ffe6e9; color: #a3001b; border: 1px solid #ffccd2;
+  padding: 8px 10px; border-radius: 6px; font-size: 0.9rem; margin-bottom: 10px; text-align: left;
+}
+
+/* Dashboard (keep your existing styles; included for completeness) */
+.dashboard-container { padding: 20px; font-family: 'Segoe UI', sans-serif; background: #f8f9fa; min-height: 100vh; }
+.dashboard-header { display: flex; justify-content: space-between; align-items: center; }
+.dashboard-actions { display: flex; gap: 10px; }
+.btn-primary { background: #6e8efb; color: white; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; }
+.btn-primary:hover { background: #5a76e8; }
+.btn-secondary { background: #17a2b8; color: white; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; }
+.btn-secondary:hover { background: #138496; }
+.btn-danger { background: #dc3545; color: white; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; }
+.btn-danger:hover { background: #b52a37; }
+.filters {
+  display: flex; gap: 10px; flex-wrap: wrap; background: white; padding: 10px;
+  border-radius: 8px; margin: 15px 0; box-shadow: 0px 3px 8px rgba(0, 0, 0, 0.05);
+}
+.filters input, .filters select { padding: 6px; border: 1px solid #ccc; border-radius: 6px; }

@@ -1,0 +1,99 @@
+.client-dashboard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+  background-color: #0b0f19;
+  min-height: 100vh;
+  color: #fff;
+}
+
+.client-dashboard h1 { font-size: 2rem; margin-bottom: .5rem; }
+.client-dashboard p  { font-size: 1rem; color: #aaa; margin-bottom: 2rem; }
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 1000px;
+}
+
+.service-card {
+  background: linear-gradient(145deg, #1a1f2b, #151921);
+  border-radius: 16px;
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  cursor: pointer;
+  text-align: center;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,.3);
+  border: none;
+  color: inherit;
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 6px 20px rgba(0,0,0,.5);
+}
+
+.service-card span.icon { font-size: 2.5rem; margin-bottom: 1rem; }
+.service-card h3        { font-size: 1.2rem; margin-bottom: .3rem; }
+.service-card p         { font-size: .9rem; color: #bbb; }
+
+/* Footer styling */
+.dashboard-footer {
+  margin-top: 40px;
+  padding: 15px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #aaa;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dashboard-footer a {
+  color: #aaa;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.dashboard-footer a:hover {
+  color: #fff;
+}
+
+.client-dashboard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+  background-color: #0b0f19;
+  min-height: 100vh;
+  color: #fff;
+  position: relative; /* allow absolute positioning of logout button */
+}
+
+/* Move logout button to top-left */
+.logout-btn {
+  background: #e11d48;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s ease;
+  position: absolute; /* place at top-left */
+  top: 1rem;
+  left: 1rem;
+}
+
+.logout-btn:hover {
+  background: #be123c;
+}
+
+.logout-btn:active {
+  transform: scale(0.97);
+}
